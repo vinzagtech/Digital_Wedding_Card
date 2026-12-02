@@ -1,0 +1,27 @@
+/* Landing butterfly, sparkle trail, scroll progress, rose-gold shimmer */
+
+.landing-bf { position: fixed; left: 0; top: 0; width: 38px; height: 32px; z-index: 41; pointer-events: none; will-change: transform; filter: drop-shadow(0 3px 4px rgba(60, 20, 30, .3)); }
+.landing-bf svg { width: 100%; height: 100%; overflow: visible; }
+.landing-bf .butterfly__wing { animation-duration: .3s; }
+.landing-bf.is-landed .butterfly__wing { animation-duration: 1.6s; }
+
+.trail { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 45; pointer-events: none; }
+
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 55; pointer-events: none; background: rgba(183, 110, 121, .12); }
+.progress__fill { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--gold-3), var(--gold), var(--plum-2)); box-shadow: 0 0 8px rgba(183, 110, 121, .6); }
+.progress__heart { position: absolute; top: -4px; left: calc(var(--p, 0) * (100% - 14px)); font-size: 13px; line-height: 1; color: var(--plum-2); font-style: normal; animation: beat 1.2s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+.section__title, .save__title, .thanks__title, .footer__names {
+  background: linear-gradient(100deg, var(--plum) 0%, var(--gold) 28%, #f7d9d2 45%, var(--gold) 62%, var(--plum) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .section__title, .save__title, .thanks__title, .footer__names { animation: none; background-position: 40% 0; }
+  .progress__heart { animation: none; }
+}
